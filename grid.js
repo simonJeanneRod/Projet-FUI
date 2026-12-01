@@ -39,34 +39,4 @@ export default class Grid{
     }
 }
 
-// let myCanvas = document.querySelector("#myCanvas");
-// const ctx = myCanvas.getContext("2d");
-
-// function drawGrid(lineWidth, cellWidth, cellHeight, color) {
-//     // Set line properties
-//     ctx.strokeStyle = color;
-//     ctx.lineWidth = lineWidth;
-
-//     // Get size
-//     let width = myCanvas.width;
-//     let height = myCanvas.height;
-
-//     // Draw vertical lines
-//     for (let x = 0; x <= width; x += cellWidth) {
-//         ctx.beginPath();
-//         ctx.moveTo(x, 0);
-//         ctx.lineTo(x, height);
-//         ctx.stroke();
-//     }
-
-//     // Draw horizontal lines
-//     for (let y = 0; y <= height; y += cellHeight) {
-//         ctx.beginPath();
-//         ctx.moveTo(0, y);
-//         ctx.lineTo(width, y);
-//         ctx.stroke();
-//     }
-// }
-
-// drawGrid(2, 20, 10, "#5fbcff");
 

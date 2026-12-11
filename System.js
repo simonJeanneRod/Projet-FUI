@@ -27,7 +27,7 @@ export default class System {
         );
 
         // [1] Taille de l'image affichée avec CE zoom
-        //     (regarde drawPhoto, mais utilise le paramètre zoom, pas this.zoom)
+        //     (regarde drawPhoto, mais utilise le paramètre zoom,)
         const width = this.image.naturalWidth * scale * zoom;
         const height = this.image.naturalHeight * scale * zoom;
 

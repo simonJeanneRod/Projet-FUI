@@ -38,7 +38,7 @@ export default class Requete {
         this.inputY = this.createField("Coordonnée Y :")
         this.inputZoom = this.createField("Zoom (%) :")
         this.inputZoom.min = "100"
-        // Plus de min / max sur X et Y : c'est System qui bloque les valeurs
+
 
 
         const button = document.createElement("button");
@@ -64,7 +64,7 @@ export default class Requete {
         return input;
     }
 
-    // Utilisée seulement au démarrage
+
     updateFields() {
         this.inputX.value = this.system.x;
         this.inputY.value = this.system.y;
@@ -79,11 +79,8 @@ export default class Requete {
         const y = Number(this.inputY.value);
         const zoom = Number(this.inputZoom.value) / 100;
 
-        // [8] Envoie les valeurs à System ET garde ce qu'il renvoie
         const result = this.system.updateZoomAndPosition(x, y, zoom);
 
-        // [9] Affiche les valeurs corrigées dans les champs
-        //     (attention : le champ zoom est en %, result.zoom est un facteur)
         this.inputX.value = result.x;
         this.inputY.value = result.y;
         this.inputZoom.value = result.zoom * 100;

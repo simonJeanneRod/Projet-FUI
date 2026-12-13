@@ -60,13 +60,12 @@ export default class System {
 
         this.target = { x: x, y: y, zoom: zoom };
 
+        return { x: x, y: y, zoom: zoom };
+
+
     }
 
     updateZoomAndPosition(x, y, zoom) {
-
-
-
-        const limits = this.getLimits(zoom);
 
 
         const xstart = this.x;
@@ -76,32 +75,30 @@ export default class System {
         const start = this.zoom;
         const end = zoom;
 
-        setTimeout(() => {
 
-            for (let i = 1; i < this.step + 1; i++) {
-                let t = (i / this.step)
 
-                setTimeout(() => {
+        for (let i = 1; i < this.step + 1; i++) {
+            let t = (i / this.step)
 
-                    this.zoom = start * Math.pow(end / start, t)
-                    this.x = xstart + (xend - xstart) * t
-                    this.y = ystart + (yend - ystart) * t
-                    console.log(this.x)
-                    console.log(this.y)
-                    console.log(this.zoom)
-                    console.log(this.zoom * 100)
+            setTimeout(() => {
 
-                }, i * this.delay);
-            }
+                this.zoom = start * Math.pow(end / start, t)
+                this.x = xstart + (xend - xstart) * t
+                this.y = ystart + (yend - ystart) * t
+                console.log(this.x)
+                console.log(this.y)
+                console.log(this.zoom)
+                console.log(this.zoom * 100)
 
-        }, 1000);
+            }, i * this.delay);
+        }
 
 
         return { x: x, y: y, zoom: zoom };
+
+
+
     }
-
-
-
     drawPhoto() {
 
 
@@ -126,18 +123,6 @@ export default class System {
 
     }
 
-    // drawRect() {
 
-    //     const rectWidth = this.canvas.width / 7;
-    //     const rectHeight = this.canvas.height / 7;
-
-    //     const left = this.canvas.width / 2 + (this.target.x - this.x) * this.zoom - rectWidth / 2;
-    //     const top = this.canvas.height / 2 + (this.target.y - this.y) * this.zoom - rectHeight / 2;
-
-    //     console.log(left, top, rectWidth, rectHeight);
-
-    //     this.ctx.strokeStyle = "red";
-    //     this.ctx.lineWidth = 3;
-    //     this.ctx.strokeRect(left, top, rectWidth, rectHeight);
-    // }
 }
+

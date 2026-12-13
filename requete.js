@@ -1,8 +1,9 @@
 
 export default class Requete {
-    constructor(system) {
+    constructor(system, elementGraphiques) {
 
         this.system = system
+        this.elementGraphiques = elementGraphiques
 
         this.initializeModal()
     }
@@ -79,9 +80,14 @@ export default class Requete {
         const y = Number(this.inputY.value);
         const zoom = Number(this.inputZoom.value) / 100;
 
-        const result = this.system.updateZoomAndPosition(x, y, zoom);
+        const result = this.system.SetTarget(x, y, zoom);
+        this.elementGraphiques.montrer(); // Met à jour la target avec les limites
 
-        this.system.SetTarget(x, y, zoom);
+        setTimeout(() => {
+            this.system.updateZoomAndPosition(x, y, zoom);
+            this.elementGraphiques.cacher(); // controle le Zoo
+        }, 3000);
+
 
         this.inputX.value = result.x;
         this.inputY.value = result.y;

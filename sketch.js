@@ -27,7 +27,7 @@ window.onload = () => {
     const system = new System(ctx, canvas);
     const grid = new Grid(ctx, canvas);
     const elementGraphiques = new ElementGraphiques(system, canvas, ctx);
-    new Requete(system);
+    new Requete(system, elementGraphiques);
 
     function boucle() {
         ctx.clearRect(0, 0, canvas.width, canvas.height); // effacer

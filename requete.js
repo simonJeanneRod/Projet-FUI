@@ -81,6 +81,8 @@ export default class Requete {
 
         const result = this.system.updateZoomAndPosition(x, y, zoom);
 
+        this.system.SetTarget(x, y, zoom);
+
         this.inputX.value = result.x;
         this.inputY.value = result.y;
         this.inputZoom.value = result.zoom * 100;

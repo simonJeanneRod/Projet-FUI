@@ -1,6 +1,7 @@
 import System from "./System.js";
 import Requete from "./requete.js";
 import Grid from "./grid.js";
+import ElementGraphiques from "./elementgraphiques.js";
 
 window.onload = () => {
 
@@ -25,12 +26,14 @@ window.onload = () => {
 
     const system = new System(ctx, canvas);
     const grid = new Grid(ctx, canvas);
+    const elementGraphiques = new ElementGraphiques(system, canvas, ctx);
     new Requete(system);
 
     function boucle() {
         ctx.clearRect(0, 0, canvas.width, canvas.height); // effacer
-        system.draw();   // la méthode qui dessine SEULEMENT la photo
-        grid.Grid();         // ta méthode qui trace les lignes
+        system.draw();   // méthode qui dessine  la photo
+        grid.Grid();         // méthode qui trace les lignes
+        elementGraphiques.drawRect();   // méthode qui trace le rectangle
         requestAnimationFrame(boucle);
     }
 

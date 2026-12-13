@@ -1,4 +1,4 @@
-export default class Grid{
+export default class Grid {
     constructor(ctx, canvas) {
         this.ctx = ctx;
         this.canvas = canvas;
@@ -8,24 +8,27 @@ export default class Grid{
         this.raw = 7
         this.largeur = 3
 
+        this.showRect = false;
 
     }
 
-    Grid(){
+    Grid() {
+
+
 
         this.ctx.strokeStyle = this.color;
         this.ctx.lineWidth = this.largeur;
-        
+
         let cellWidth = (this.canvas.width - this.canvas.width / this.col * 0.75) / this.col;
         let cellHeight = (this.canvas.height - this.canvas.height / this.col * 0.75) / this.raw;
 
-        for (let x = 0 - cellWidth/4 * 3; x <= this.canvas.width; x += cellWidth + 2) {
+        for (let x = 0 - cellWidth / 4 * 3; x <= this.canvas.width; x += cellWidth + 2) {
 
             this.ctx.beginPath();
             this.ctx.moveTo(x, 0);
             this.ctx.lineTo(x, this.canvas.height);
             this.ctx.stroke();
-     
+
         }
 
         for (let y = 0 - cellHeight / 4 * 3; y <= this.canvas.height; y += cellHeight) {
@@ -37,6 +40,10 @@ export default class Grid{
 
 
     }
+
+
+
+
 }
 
 

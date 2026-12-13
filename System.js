@@ -10,82 +10,100 @@ export default class System {
         this.x = 0;
         this.y = 0;
 
+
         this.delay = 300
         this.step = 10
 
+        this.target = { x: canvas.width / 2, y: canvas.height / 2, zoom: 100 };
 
         this.draw();
     }
 
-    // ===== NOUVEAU : jusqu'où peut-on se déplacer pour un zoom donné ? =====
+
+
     getLimits(zoom) {
 
-        // Même "scale" que dans drawPhoto
+
+
         const scale = Math.max(
             this.canvas.width / this.image.naturalWidth,
             this.canvas.height / this.image.naturalHeight
         );
 
-        // [1] Taille de l'image affichée avec CE zoom
-        //     (regarde drawPhoto, mais utilise le paramètre zoom,)
         const width = this.image.naturalWidth * scale * zoom;
         const height = this.image.naturalHeight * scale * zoom;
 
-        // [2] Limite en x
-        //     On part de : left = (canvas.width - width) / 2 - x * zoom
-        //     Bord gauche : l'image ne doit pas laisser de vide → left <= 0
-        //     Isole x dans cette inégalité : tu obtiens  x >= -xMax
+
         const xMax = (width - this.canvas.width) / 2 / zoom;
 
-        // [3] Même raisonnement en y, avec height et canvas.height
+
         const yMax = (height - this.canvas.height) / 2 / zoom;
 
         return { xMax: xMax, yMax: yMax };
     }
 
-    // ===== NOUVEAU : force value à rester entre min et max =====
+
+
+
     clamp(value, min, max) {
-        // [4] Trop petit → on prend min ; trop grand → on prend max
+
         return Math.min(Math.max(value, min), max);
+    }
+
+
+    SetTarget(x, y, zoom) {
+
+        const limits = this.getLimits(zoom);
+
+        x = this.clamp(x, -limits.xMax, limits.xMax);
+        y = this.clamp(y, -limits.yMax, limits.yMax);
+
+        this.target = { x: x, y: y, zoom: zoom };
+
     }
 
     updateZoomAndPosition(x, y, zoom) {
 
-        // [5] Récupère les limites pour le zoom DEMANDÉ (le paramètre)
+
+
         const limits = this.getLimits(zoom);
 
-        // [6] Bloque x et y (les limites sont symétriques autour de 0)
-        x = this.clamp(x, -limits.xMax, limits.xMax);
-        y = this.clamp(y, -limits.yMax, limits.yMax);
 
         const xstart = this.x;
         const xend = x;
-        const ystart = this.y;
         const yend = y;
+        const ystart = this.y; 200
         const start = this.zoom;
         const end = zoom;
 
-        for (let i = 1; i < this.step + 1; i++) {
-            let t = (i / this.step)
+        setTimeout(() => {
 
-            setTimeout(() => {
+            for (let i = 1; i < this.step + 1; i++) {
+                let t = (i / this.step)
 
-                this.zoom = start * Math.pow(end / start, t)
-                this.x = xstart + (xend - xstart) * t
-                this.y = ystart + (yend - ystart) * t
-                console.log(this.x)
-                console.log(this.y)
-                console.log(this.zoom)
-                console.log(this.zoom * 100)
+                setTimeout(() => {
 
-            }, i * this.delay);
-        }
+                    this.zoom = start * Math.pow(end / start, t)
+                    this.x = xstart + (xend - xstart) * t
+                    this.y = ystart + (yend - ystart) * t
+                    console.log(this.x)
+                    console.log(this.y)
+                    console.log(this.zoom)
+                    console.log(this.zoom * 100)
 
-        // [7] Renvoie à Requete les valeurs corrigées
+                }, i * this.delay);
+            }
+
+        }, 1000);
+
+
         return { x: x, y: y, zoom: zoom };
     }
 
+
+
     drawPhoto() {
+
 
         const scale = Math.max(
             this.canvas.width / this.image.naturalWidth,
@@ -107,4 +125,19 @@ export default class System {
         this.drawPhoto();
 
     }
+
+    // drawRect() {
+
+    //     const rectWidth = this.canvas.width / 7;
+    //     const rectHeight = this.canvas.height / 7;
+
+    //     const left = this.canvas.width / 2 + (this.target.x - this.x) * this.zoom - rectWidth / 2;
+    //     const top = this.canvas.height / 2 + (this.target.y - this.y) * this.zoom - rectHeight / 2;
+
+    //     console.log(left, top, rectWidth, rectHeight);
+
+    //     this.ctx.strokeStyle = "red";
+    //     this.ctx.lineWidth = 3;
+    //     this.ctx.strokeRect(left, top, rectWidth, rectHeight);
+    // }
 }

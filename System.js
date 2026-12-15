@@ -11,7 +11,7 @@ export default class System {
         this.y = 0;
 
 
-        this.delay = 300
+        this.delay = 400
         this.step = 10
 
         this.target = { x: canvas.width / 2, y: canvas.height / 2, zoom: 100 };
@@ -81,6 +81,7 @@ export default class System {
             let t = (i / this.step)
 
             setTimeout(() => {
+                this.canvas.style.filter = "invert(1)"
 
                 this.zoom = start * Math.pow(end / start, t)
                 this.x = xstart + (xend - xstart) * t
@@ -89,6 +90,10 @@ export default class System {
                 console.log(this.y)
                 console.log(this.zoom)
                 console.log(this.zoom * 100)
+                setTimeout(() => {
+                    this.canvas.style.filter = "none";
+                }, this.delay / this.step * 4);
+
 
             }, i * this.delay);
         }
@@ -118,8 +123,10 @@ export default class System {
     }
 
     draw() {
+        // this.ctx.globalAlpha = 0.1;
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         this.drawPhoto();
+        // this.ctx.globalAlpha = 1.0;
 
     }
 

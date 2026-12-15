@@ -30,6 +30,7 @@ window.onload = () => {
     new Requete(system, elementGraphiques);
 
     function boucle() {
+        
         ctx.clearRect(0, 0, canvas.width, canvas.height); // effacer
         system.draw();   // méthode qui dessine  la photo
         grid.Grid();         // méthode qui trace les lignes

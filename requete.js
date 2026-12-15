@@ -81,13 +81,12 @@ export default class Requete {
         const zoom = Number(this.inputZoom.value) / 100;
 
         const result = this.system.SetTarget(x, y, zoom);
-        this.elementGraphiques.montrer(); // Met à jour la target avec les limites
+        this.elementGraphiques.montrerrect(); // Met à jour la target avec les limites
 
         setTimeout(() => {
             this.system.updateZoomAndPosition(x, y, zoom);
             this.elementGraphiques.cacher(); // controle le Zoo
         }, 3000);
-
 
         this.inputX.value = result.x;
         this.inputY.value = result.y;

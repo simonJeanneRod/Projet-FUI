@@ -11,10 +11,9 @@ export default class System {
         this.y = 0;
 
 
-        this.delay = 400
-        this.step = 10
-
-        this.target = { x: canvas.width / 2, y: canvas.height / 2, zoom: 100 };
+        this.delay = 300
+        this.step = 7
+        this.target = { x: 0, y: 0, zoom: 1 };
 
         this.draw();
     }
@@ -43,8 +42,6 @@ export default class System {
     }
 
 
-
-
     clamp(value, min, max) {
 
         return Math.min(Math.max(value, min), max);
@@ -55,12 +52,19 @@ export default class System {
 
         const limits = this.getLimits(zoom);
 
+        console.log("X demandé :", x, "| zoom :", zoom, "| limite X :", limits.xMax);
+
+
         x = this.clamp(x, -limits.xMax, limits.xMax);
         y = this.clamp(y, -limits.yMax, limits.yMax);
 
         this.target = { x: x, y: y, zoom: zoom };
 
+
+
         return { x: x, y: y, zoom: zoom };
+
+
 
 
     }

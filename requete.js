@@ -72,6 +72,7 @@ export default class Requete {
         this.inputZoom.value = this.system.zoom * 100;
     }
 
+
     sendValues(event) {
 
         event.preventDefault();
@@ -81,15 +82,31 @@ export default class Requete {
         const zoom = Number(this.inputZoom.value) / 100;
 
         const result = this.system.SetTarget(x, y, zoom);
-        this.elementGraphiques.montrerrect(); // Met à jour la target avec les limites
+        this.elementGraphiques.cacherrect()
+        this.elementGraphiques.montrercurseur()
+        setTimeout(() => {
+            this.elementGraphiques.cachercurseur();
+            this.elementGraphiques.montrerrect()
+
+        }, 3000);
+
+
 
         setTimeout(() => {
-            this.system.updateZoomAndPosition(x, y, zoom);
-            this.elementGraphiques.cacher(); // controle le Zoo
-        }, 3000);
+            this.system.updateZoomAndPosition(result.x, result.y, result.zoom);
+            this.elementGraphiques.cacherrect()
+
+        }, 6000);
+
+
+
 
         this.inputX.value = result.x;
         this.inputY.value = result.y;
         this.inputZoom.value = result.zoom * 100;
+
+
+
+
     }
 }

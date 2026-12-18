@@ -3,7 +3,7 @@ export default class Grid {
         this.ctx = ctx;
         this.canvas = canvas;
 
-        this.color = "#ffffff";
+        this.color = "#83d4e7";
         this.col = 10
         this.raw = 7
         this.largeur = 3

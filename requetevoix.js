@@ -52,7 +52,7 @@ export default class Requetevoix {
                         this.textarea.value += phrase + ' '
 
                         // contient "zoom"
-                        if (phrase.includes("zoom")) {
+                        if (phrase.toLowerCase().includes("zoom")) {
                             this.zoomPlus()
                         }
                     } else {

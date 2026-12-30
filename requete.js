@@ -1,9 +1,11 @@
-
 export default class Requete {
-    constructor(system, elementGraphiques) {
+    constructor(system, elementGraphiques, texte) {
 
         this.system = system
         this.elementGraphiques = elementGraphiques
+        this.texte = texte
+
+        this.enCours = false   // true pendant une séquence : les nouveaux ordres sont ignorés
 
         this.initializeModal()
     }
@@ -77,36 +79,102 @@ export default class Requete {
 
         event.preventDefault();
 
+        if (this.enCours === true) {
+            return
+        }
+
         const x = Number(this.inputX.value);
         const y = Number(this.inputY.value);
         const zoom = Number(this.inputZoom.value) / 100;
 
+        const result = this.lancerSequence(x, y, zoom)
+
+        this.inputX.value = result.pointx;
+        this.inputY.value = result.pointy;
+        this.inputZoom.value = result.zoom * 100;
+
+    }
+
+
+    // choisit la bonne séquence (la voix pourra aussi appeler cette méthode)
+    lancerSequence(x, y, zoom) {
+
+        if (this.enCours === true) {
+            return this.system.target
+        }
+        this.enCours = true
+        this.texte.montrertexte()
+
+        const ancienZoom = this.system.target.zoom
         const result = this.system.SetTarget(x, y, zoom);
-        this.elementGraphiques.cacherrect()
+
+        if (result.zoom > ancienZoom) {
+            this.sequenceZoom(result)
+        } else {
+            this.sequenceDezoom(result)
+        }
+
+        return result
+    }
+
+
+    // on se rapproche : curseur, rectangle, puis zoom
+    sequenceZoom(result) {
+
+        const durees = this.elementGraphiques.durees
+
+        // l'heure de chaque étape = l'étape d'avant + sa durée
+        const departCurseur = durees.curseurCentre
+        const departRect = departCurseur + durees.curseurTrajet + durees.curseurCible
+        const departClignote = departRect + durees.rectTrajet + durees.rectFixe
+        const departZoom = departClignote + durees.rectClignote
+
         this.elementGraphiques.montrercurseur()
+
+        setTimeout(() => {
+            this.elementGraphiques.deplacercurseur()
+            this.texte.incrementerNombre(durees.curseurTrajet)
+        }, departCurseur);
+
         setTimeout(() => {
             this.elementGraphiques.cachercurseur();
             this.elementGraphiques.montrerrect()
-
-        }, 3000);
-
-
+        }, departRect);
 
         setTimeout(() => {
-            this.system.updateZoomAndPosition(result.x, result.y, result.zoom);
+            this.elementGraphiques.clignoterrect()
+        }, departClignote);
+
+        setTimeout(() => {
             this.elementGraphiques.cacherrect()
-
-        }, 6000);
-
-
-
-
-        this.inputX.value = result.x;
-        this.inputY.value = result.y;
-        this.inputZoom.value = result.zoom * 100;
+            this.bougerImage(result)
+        }, departZoom);
+    }
 
 
+    // on recule, ou on se déplace sans zoomer : les chiffres, puis l'image
+    sequenceDezoom(result) {
+
+        const durees = this.elementGraphiques.durees
+
+        this.texte.incrementerNombre(durees.chiffresDezoom)
+
+        setTimeout(() => {
+            this.bougerImage(result)
+        }, durees.chiffresDezoom);
+    }
 
 
+    // lance le mouvement de l'image, puis accepte de nouveau les ordres
+    bougerImage(result) {
+        // SON : l'image commence à bouger
+
+        this.system.updateZoomAndPosition(result.x, result.y, result.zoom);
+
+        setTimeout(() => {
+            // SON : la séquence est finie
+            this.texte.cachertexte()
+            this.enCours = false
+        }, this.system.step * this.system.delay + this.elementGraphiques.durees.texteFin);
     }
 }

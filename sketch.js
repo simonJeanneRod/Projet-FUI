@@ -30,18 +30,18 @@ window.onload = () => {
     const grid = new Grid(ctx, canvas);
     const requetevoix = new Requetevoix(system);
     const elementGraphiques = new ElementGraphiques(system, canvas, ctx);
-    new Requete(system, elementGraphiques);
     const text = new Text(system, canvas, ctx);
+    const requete = new Requete(system, elementGraphiques, text);
     function boucle() {
 
         requetevoix.reconnaitvoix(); // méthode qui reconnait la voix
         ctx.clearRect(0, 0, canvas.width, canvas.height); // effacer
         system.draw();   // méthode qui dessine  la photo
         grid.Grid();         // méthode qui trace les lignes
+        elementGraphiques.drawTrainee(); // méthode qui trace les copies qui s'effacent
         elementGraphiques.drawRect();   // méthode qui trace le rectangle
         elementGraphiques.drawCible(); // méthode qui trace la cible
         text.drawText(); // méthode qui trace le texte
-        text.incrementerNombre()
         requestAnimationFrame(boucle);
     }
 
